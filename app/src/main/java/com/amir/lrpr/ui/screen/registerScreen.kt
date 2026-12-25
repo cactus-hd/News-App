@@ -39,29 +39,27 @@ fun RegisterScreen(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "ثبت‌نام در اپلیکیشن",
+                text = "Create Account",
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary
             )
 
             Spacer(modifier = Modifier.height(32.dp))
 
-
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("نام") },
+                label = { Text("Name") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("ایمیل") },
+                label = { Text("Email") },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true
@@ -69,11 +67,10 @@ fun RegisterScreen(navController: NavHostController) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("رمز عبور") },
+                label = { Text("Password") },
                 modifier = Modifier.fillMaxWidth(),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -82,14 +79,13 @@ fun RegisterScreen(navController: NavHostController) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-
             if (isLoading) {
                 CircularProgressIndicator()
             } else {
                 Button(
                     onClick = {
                         if (name.isBlank() || email.isBlank() || password.isBlank()) {
-                            errorMessage = "لطفاً تمام فیلدها را پر کنید"
+                            errorMessage = "Please fill in all fields"
                             return@Button
                         }
 
@@ -109,25 +105,23 @@ fun RegisterScreen(navController: NavHostController) {
                             result.fold(
                                 onSuccess = { response ->
                                     if (response.isSuccessful && response.body() != null) {
-                                        successMessage = response.body()?.message ?: "ثبت‌نام با موفقیت انجام شد"
+                                        successMessage = response.body()?.message ?: "Registration successful"
                                         navController.navigate("mainscreen")
                                     } else {
-                                        errorMessage = "خطا در ثبت‌نام: کد ${response.code()}"
+                                        errorMessage = "Registration error: Code ${response.code()}"
                                     }
                                 },
                                 onFailure = { throwable ->
-                                    errorMessage = "خطای شبکه: ${throwable.localizedMessage}"
+                                    errorMessage = "Network error: ${throwable.localizedMessage}"
                                 }
                             )
-
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("ثبت‌نام")
+                    Text("Register")
                 }
             }
-
 
             errorMessage?.let { error ->
                 Spacer(modifier = Modifier.height(16.dp))
@@ -137,7 +131,6 @@ fun RegisterScreen(navController: NavHostController) {
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-
 
             successMessage?.let { success ->
                 Spacer(modifier = Modifier.height(16.dp))

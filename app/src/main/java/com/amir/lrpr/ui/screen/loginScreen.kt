@@ -33,7 +33,6 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(navController: NavHostController) {
-    var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -55,19 +54,17 @@ fun LoginScreen(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = " ورود در اپلیکیشن",
+                text = "Welcome Back !",
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary
             )
 
             Spacer(modifier = Modifier.height(32.dp))
 
-
-
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("ایمیل") },
+                label = { Text("Email") },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true
@@ -75,11 +72,10 @@ fun LoginScreen(navController: NavHostController) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("رمز عبور") },
+                label = { Text("Password") },
                 modifier = Modifier.fillMaxWidth(),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -88,14 +84,13 @@ fun LoginScreen(navController: NavHostController) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-
             if (isLoading) {
                 CircularProgressIndicator()
             } else {
                 Button(
                     onClick = {
                         if (email.isBlank() || password.isBlank()) {
-                            errorMessage = "لطفاً تمام فیلدها را پر کنید"
+                            errorMessage = "Please fill in all fields"
                             return@Button
                         }
 
@@ -115,25 +110,23 @@ fun LoginScreen(navController: NavHostController) {
                             result.fold(
                                 onSuccess = { response ->
                                     if (response.isSuccessful && response.body() != null) {
-                                        successMessage = response.body()?.message ?: "ورود با موفقیت انجام شد"
+                                        successMessage = response.body()?.message ?: "Login successful"
                                         navController.navigate("mainscreen")
                                     } else {
-                                        errorMessage = "خطا در ورود : کد ${response.code()}"
+                                        errorMessage = "Login error: Code ${response.code()}"
                                     }
                                 },
                                 onFailure = { throwable ->
-                                    errorMessage = "خطای شبکه: ${throwable.localizedMessage}"
+                                    errorMessage = "Network error: ${throwable.localizedMessage}"
                                 }
                             )
-
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("ورود")
+                    Text("Login")
                 }
             }
-
 
             errorMessage?.let { error ->
                 Spacer(modifier = Modifier.height(16.dp))
@@ -143,7 +136,6 @@ fun LoginScreen(navController: NavHostController) {
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-
 
             successMessage?.let { success ->
                 Spacer(modifier = Modifier.height(16.dp))
@@ -156,4 +148,3 @@ fun LoginScreen(navController: NavHostController) {
         }
     }
 }
-
