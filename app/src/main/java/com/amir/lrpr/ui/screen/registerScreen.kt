@@ -1,14 +1,18 @@
 package com.amir.lrpr.ui.screen
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.amir.lrpr.model.RegisterRequest
 import com.amir.lrpr.utils.ApiRepository
@@ -34,14 +38,14 @@ fun RegisterScreen(navController: NavHostController) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp),
+                .padding(60.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
                 text = "Create Account",
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary
+                fontSize = 30.sp,
+                fontWeight = FontWeight.Bold
             )
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -51,7 +55,8 @@ fun RegisterScreen(navController: NavHostController) {
                 onValueChange = { name = it },
                 label = { Text("Name") },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                shape = RoundedCornerShape(23.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -62,7 +67,8 @@ fun RegisterScreen(navController: NavHostController) {
                 label = { Text("Email") },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                singleLine = true
+                singleLine = true,
+                shape = RoundedCornerShape(23.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -74,7 +80,8 @@ fun RegisterScreen(navController: NavHostController) {
                 modifier = Modifier.fillMaxWidth(),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                singleLine = true
+                singleLine = true,
+                shape = RoundedCornerShape(23.dp)
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -117,9 +124,13 @@ fun RegisterScreen(navController: NavHostController) {
                             )
                         }
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(23.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFFFFFFF)
+                    )
                 ) {
-                    Text("Register")
+                    Text("Register", modifier = Modifier.padding(8.dp), color = Color.Black)
                 }
             }
 
