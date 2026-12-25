@@ -29,13 +29,13 @@ fun HomeScreen(navController: NavHostController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(60.dp),
+            .padding(vertical = 70.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
         Text("Welcome", fontSize = 30.sp, fontWeight = FontWeight.Bold)
 
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(25.dp))
 
 
         Image(
