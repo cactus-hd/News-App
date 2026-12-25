@@ -45,7 +45,7 @@ fun MainPage() {
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // فیلد نام
+
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
@@ -56,7 +56,7 @@ fun MainPage() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // فیلد ایمیل
+
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
@@ -68,7 +68,7 @@ fun MainPage() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // فیلد رمز عبور
+
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
@@ -81,7 +81,7 @@ fun MainPage() {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // دکمه ثبت نام یا لودینگ
+
             if (isLoading) {
                 CircularProgressIndicator()
             } else {
@@ -135,7 +135,7 @@ fun MainPage() {
                 )
             }
 
-            // نمایش پیام موفقیت در صورت وجود
+
             successMessage?.let { success ->
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
