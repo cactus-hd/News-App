@@ -39,7 +39,7 @@ fun HomeScreen(navController: NavHostController) {
 
 
         Image(
-            painter = painterResource(id = R.drawable.cat),
+            painter = painterResource(id = R.drawable.lr),
             contentDescription = "logo"
         )
     }
