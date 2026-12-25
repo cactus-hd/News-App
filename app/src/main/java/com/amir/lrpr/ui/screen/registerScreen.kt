@@ -9,13 +9,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import com.amir.lrpr.model.RegisterRequest
 import com.amir.lrpr.utils.ApiRepository
 import com.amir.lrpr.utils.RetrofitInstance
 import kotlinx.coroutines.launch
 
 @Composable
-fun RegisterScreen() {
+fun RegisterScreen(navController: NavHostController) {
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -109,6 +110,7 @@ fun RegisterScreen() {
                                 onSuccess = { response ->
                                     if (response.isSuccessful && response.body() != null) {
                                         successMessage = response.body()?.message ?: "ثبت‌نام با موفقیت انجام شد"
+                                        navController.navigate("mainscreen")
                                     } else {
                                         errorMessage = "خطا در ثبت‌نام: کد ${response.code()}"
                                     }
@@ -117,6 +119,7 @@ fun RegisterScreen() {
                                     errorMessage = "خطای شبکه: ${throwable.localizedMessage}"
                                 }
                             )
+
                         }
                     },
                     modifier = Modifier.fillMaxWidth()

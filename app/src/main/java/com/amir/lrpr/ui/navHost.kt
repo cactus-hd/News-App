@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.amir.lrpr.ui.screen.HomeScreen
 import com.amir.lrpr.ui.screen.LoginScreen
+import com.amir.lrpr.ui.screen.MainScreen
 import com.amir.lrpr.ui.screen.RegisterScreen
 
 @Composable
@@ -15,13 +16,16 @@ fun navhost() {
 
     NavHost(navController = navController, startDestination = "home"){
         composable("login"){
-            LoginScreen()
+            LoginScreen(navController)
         }
         composable("register"){
-            RegisterScreen()
+            RegisterScreen(navController)
         }
         composable("home"){
             HomeScreen(navController)
+        }
+        composable("mainscreen") {
+            MainScreen()
         }
 
     }
