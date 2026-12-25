@@ -15,7 +15,7 @@ import com.amir.lrpr.utils.RetrofitInstance
 import kotlinx.coroutines.launch
 
 @Composable
-fun MainPage() {
+fun RegisterScreen() {
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }

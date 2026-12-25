@@ -13,7 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.amir.lrpr.ui.screen.MainPage
+import com.amir.lrpr.ui.navhost
 import com.amir.lrpr.ui.theme.LRPRTheme
 
 class MainActivity : ComponentActivity() {
@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize()
                 ) {
 
-                    MainPage()
+                    navhost()
 
                 }
             }
