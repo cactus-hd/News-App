@@ -36,7 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -67,7 +67,6 @@ private val ChipUnselectedBackground = Color(0xFF292A32)
 private val AccentPink = Color(0xFFF7CEE4)
 private val TextWhite = Color(0xFFFFFFFF)
 private val TextMuted = Color(0xFFA0A2B0)
-private val BottomBarBackground = Color(0xFF18191F)
 
 @Composable
 fun MainScreen(
@@ -76,38 +75,25 @@ fun MainScreen(
 ) {
     val context = LocalContext.current
     val articles by newsViewModel.articles.collectAsState()
-    var selectedCategory by remember { mutableStateOf("Music") }
-    var selectedBottomTab by remember { mutableStateOf("home") }
+    var selectedCategory by remember { mutableStateOf("All") }
 
     val userName = remember { SessionManager.getUserName(context) }
 
     val categoriesList = listOf(
+        "All",
         "Music",
-        "Pets",
-        "Healthy",
-        "Religion",
-        "Nature",
+        "Tech",
         "Business",
         "Sports",
-        "Technology"
+        "Entertainment",
+        "Health",
+        "Science",
+        "Nature",
+        "Pets"
     )
 
     Scaffold(
-        containerColor = DarkBackground,
-        bottomBar = {
-            CustomBottomNavigationBar(
-                selectedTab = selectedBottomTab,
-                onTabSelected = { tab ->
-                    selectedBottomTab = tab
-                    if (tab == "profile") {
-                        SessionManager.clearSession(context)
-                        navController.navigate("home") {
-                            popUpTo("mainscreen") { inclusive = true }
-                        }
-                    }
-                }
-            )
-        }
+        containerColor = DarkBackground
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -117,12 +103,18 @@ fun MainScreen(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
 
-
+            // Menu Button at top left (Click to Logout)
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(ChipUnselectedBackground),
+                    .background(ChipUnselectedBackground)
+                    .clickable {
+                        SessionManager.clearSession(context)
+                        navController.navigate("home") {
+                            popUpTo("mainscreen") { inclusive = true }
+                        }
+                    },
                 contentAlignment = Alignment.Center
             ) {
                 MenuIcon(modifier = Modifier.size(20.dp), tint = TextWhite)
@@ -130,7 +122,7 @@ fun MainScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
+            // Greeting Header with Registered/Logged in User Name
             val displayName = userName.lowercase()
             Text(
                 text = "Hi, $displayName what do\nyou want to read",
@@ -143,19 +135,19 @@ fun MainScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-
+            // Horizontal Categories Bar
             CategoriesBar(
                 categories = categoriesList,
                 selectedCategory = selectedCategory,
                 onCategorySelected = { category ->
                     selectedCategory = category
-                    newsViewModel.fetchNewsTopHeadlines(category.uppercase())
+                    newsViewModel.fetchCategoryNews(category)
                 }
             )
 
             Spacer(modifier = Modifier.height(24.dp))
 
-
+            // Articles Feed
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -164,7 +156,7 @@ fun MainScreen(
                     ArticleFeedCard(
                         article = article,
                         categoryName = selectedCategory,
-                        defaultAuthorName = if (index % 2 == 0) userName else "How Music Helps Us Be More Creative",
+                        defaultAuthorName = if (index % 2 == 0) userName else "Latest News",
                         onCardClick = {
                             val encodedUrl = Uri.encode(article.url ?: "")
                             if (encodedUrl.isNotEmpty()) {
@@ -241,7 +233,6 @@ fun ArticleFeedCard(
         Column(
             modifier = Modifier.padding(18.dp)
         ) {
-
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -282,7 +273,6 @@ fun ArticleFeedCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-
             val contentText = article.title ?: article.description ?: ""
             if (contentText.isNotBlank()) {
                 Text(
@@ -296,7 +286,6 @@ fun ArticleFeedCard(
                 )
                 Spacer(modifier = Modifier.height(14.dp))
             }
-
 
             val imageUrl = article.urlToImage
             if (!imageUrl.isNullOrBlank()) {
@@ -312,9 +301,75 @@ fun ArticleFeedCard(
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
+
+                    // Category Pill Badge overlay at bottom-left of image
+                    val badgeText = if (categoryName.equals("All", ignoreCase = true)) "Top News 📰" else "$categoryName 🎧"
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(12.dp)
+                            .clip(CircleShape)
+                            .background(Color.White)
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = badgeText,
+                            fontFamily = GoldplayFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            color = DarkBackground
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
+            }
+
+            // Card Footer: Overlapping Avatars + Comments count & Likes count
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Overlapping avatars + comments text
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OverlappingAvatars()
+
+                    Spacer(modifier = Modifier.width(10.dp))
+
+                    Text(
+                        text = "24 comments",
+                        fontFamily = GoldplayFontFamily,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 13.sp,
+                        color = TextMuted
+                    )
+                }
+
+                // Likes count & Heart button
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.clickable {
+                        isLiked = !isLiked
+                        if (isLiked) likeCount += 1 else likeCount -= 1
+                    }
+                ) {
+                    HeartIcon(
+                        isLiked = isLiked,
+                        modifier = Modifier.size(18.dp),
+                        tint = if (isLiked) AccentPink else TextMuted
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "${likeCount}k likes",
+                        fontFamily = GoldplayFontFamily,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 13.sp,
+                        color = TextMuted
+                    )
+                }
             }
         }
     }
@@ -347,66 +402,7 @@ fun OverlappingAvatars() {
     }
 }
 
-@Composable
-fun CustomBottomNavigationBar(
-    selectedTab: String,
-    onTabSelected: (String) -> Unit
-) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(72.dp),
-        color = BottomBarBackground
-    ) {
-        Row(
-            modifier = Modifier.fillMaxSize(),
-            horizontalArrangement = Arrangement.SpaceAround,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            val isHomeSelected = selectedTab == "home"
-            val homeColor = if (isHomeSelected) AccentPink else TextMuted
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onTabSelected("home") }
-                    .padding(8.dp)
-            ) {
-                HomeIcon(modifier = Modifier.size(22.dp), tint = homeColor)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Home",
-                    fontFamily = GoldplayFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
-                    color = homeColor
-                )
-            }
-
-
-            val isProfileSelected = selectedTab == "profile"
-            val profileColor = if (isProfileSelected) AccentPink else TextMuted
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onTabSelected("profile") }
-                    .padding(8.dp)
-            ) {
-                PersonIcon(modifier = Modifier.size(22.dp), tint = profileColor)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Profile",
-                    fontFamily = GoldplayFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
-                    color = profileColor
-                )
-            }
-        }
-    }
-}
-
+// Canvas Icons
 @Composable
 fun MenuIcon(modifier: Modifier = Modifier, tint: Color = Color.White) {
     Canvas(modifier = modifier) {
@@ -420,42 +416,6 @@ fun MenuIcon(modifier: Modifier = Modifier, tint: Color = Color.White) {
         drawLine(color = tint, start = Offset(startX, lineY1), end = Offset(endX, lineY1), strokeWidth = strokeWidth, cap = StrokeCap.Round)
         drawLine(color = tint, start = Offset(startX, lineY2), end = Offset(endX, lineY2), strokeWidth = strokeWidth, cap = StrokeCap.Round)
         drawLine(color = tint, start = Offset(startX, lineY3), end = Offset(endX, lineY3), strokeWidth = strokeWidth, cap = StrokeCap.Round)
-    }
-}
-
-@Composable
-fun HomeIcon(modifier: Modifier = Modifier, tint: Color = Color.White) {
-    Canvas(modifier = modifier) {
-        val path = Path().apply {
-            moveTo(size.width * 0.5f, size.height * 0.15f)
-            lineTo(size.width * 0.85f, size.height * 0.45f)
-            lineTo(size.width * 0.75f, size.height * 0.45f)
-            lineTo(size.width * 0.75f, size.height * 0.85f)
-            lineTo(size.width * 0.25f, size.height * 0.85f)
-            lineTo(size.width * 0.25f, size.height * 0.45f)
-            lineTo(size.width * 0.15f, size.height * 0.45f)
-            close()
-        }
-        drawPath(path = path, color = tint)
-    }
-}
-
-@Composable
-fun PersonIcon(modifier: Modifier = Modifier, tint: Color = Color.White) {
-    Canvas(modifier = modifier) {
-        drawCircle(
-            color = tint,
-            radius = size.width * 0.22f,
-            center = Offset(size.width * 0.5f, size.height * 0.32f)
-        )
-        drawArc(
-            color = tint,
-            startAngle = 180f,
-            sweepAngle = 180f,
-            useCenter = true,
-            topLeft = Offset(size.width * 0.18f, size.height * 0.52f),
-            size = Size(size.width * 0.64f, size.height * 0.48f)
-        )
     }
 }
 
