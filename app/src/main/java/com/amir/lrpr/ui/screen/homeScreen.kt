@@ -56,7 +56,7 @@ fun HomeScreen(navController: NavHostController) {
             modifier = Modifier.padding(bottom = 26.dp, start = 16.dp, end = 16.dp).fillMaxWidth(),
             shape = RoundedCornerShape(23.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFFFFFFF)
+                containerColor = Color(0xFFF7CEE4)
             )
         ) {
             Text("Login", modifier = Modifier.padding(8.dp))
@@ -66,7 +66,7 @@ fun HomeScreen(navController: NavHostController) {
             modifier = Modifier.padding(bottom = 16.dp, start = 16.dp, end = 16.dp).fillMaxWidth(),
             shape = RoundedCornerShape(23.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFFFFFFF)
+                containerColor = Color(0xFFF7CEE4)
             )
         ) {
             Text("Register", modifier = Modifier.padding(8.dp))

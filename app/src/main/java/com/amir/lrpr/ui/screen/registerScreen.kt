@@ -158,7 +158,7 @@ fun RegisterScreen(navController: NavHostController) {
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(23.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFFFFFFF)
+                        containerColor = Color(0xFFF7CEE4)
                     )
                 ) {
                     Text("Register", modifier = Modifier.padding(8.dp), color = Color.Black)

@@ -324,49 +324,6 @@ fun ArticleFeedCard(
                 Spacer(modifier = Modifier.height(14.dp))
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OverlappingAvatars()
-
-                    Spacer(modifier = Modifier.width(10.dp))
-
-                    Text(
-                        text = "24 comments",
-                        fontFamily = GoldplayFontFamily,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 13.sp,
-                        color = TextMuted
-                    )
-                }
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable {
-                        isLiked = !isLiked
-                        if (isLiked) likeCount += 1 else likeCount -= 1
-                    }
-                ) {
-                    HeartIcon(
-                        isLiked = isLiked,
-                        modifier = Modifier.size(18.dp),
-                        tint = if (isLiked) AccentPink else TextMuted
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "${likeCount}k likes",
-                        fontFamily = GoldplayFontFamily,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 13.sp,
-                        color = TextMuted
-                    )
-                }
-            }
         }
     }
 }
