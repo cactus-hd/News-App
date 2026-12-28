@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -51,9 +52,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.amir.lrpr.R
+import com.amir.lrpr.utils.SessionManager
 import com.kwabenaberko.newsapilib.models.Article
 
-
+// Custom Goldplay Font Family
 val GoldplayFontFamily = FontFamily(
     Font(R.font.goldplay_reg, FontWeight.Normal),
     Font(R.font.goldplay_bold, FontWeight.Bold)
@@ -72,9 +74,12 @@ fun MainScreen(
     navController: NavHostController,
     newsViewModel: NewsViewModel = viewModel()
 ) {
+    val context = LocalContext.current
     val articles by newsViewModel.articles.collectAsState()
     var selectedCategory by remember { mutableStateOf("Music") }
     var selectedBottomTab by remember { mutableStateOf("home") }
+
+    val userName = remember { SessionManager.getUserName(context) }
 
     val categoriesList = listOf(
         "Music",
@@ -92,7 +97,15 @@ fun MainScreen(
         bottomBar = {
             CustomBottomNavigationBar(
                 selectedTab = selectedBottomTab,
-                onTabSelected = { selectedBottomTab = it }
+                onTabSelected = { tab ->
+                    selectedBottomTab = tab
+                    if (tab == "profile") {
+                        SessionManager.clearSession(context)
+                        navController.navigate("home") {
+                            popUpTo("mainscreen") { inclusive = true }
+                        }
+                    }
+                }
             )
         }
     ) { innerPadding ->
@@ -104,7 +117,7 @@ fun MainScreen(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Menu Button at top left
+
             Box(
                 modifier = Modifier
                     .size(44.dp)
@@ -117,9 +130,10 @@ fun MainScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Greeting Header
+
+            val displayName = userName.lowercase()
             Text(
-                text = "Hi, tommy what do\nyou want to read",
+                text = "Hi, $displayName what do\nyou want to read",
                 fontFamily = GoldplayFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 28.sp,
@@ -129,7 +143,7 @@ fun MainScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Horizontal Categories Bar
+
             CategoriesBar(
                 categories = categoriesList,
                 selectedCategory = selectedCategory,
@@ -141,7 +155,7 @@ fun MainScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Articles Feed
+
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -150,7 +164,7 @@ fun MainScreen(
                     ArticleFeedCard(
                         article = article,
                         categoryName = selectedCategory,
-                        defaultAuthorName = if (index % 2 == 0) "Tommy Shelby" else "How Music Helps Us Be More Creative",
+                        defaultAuthorName = if (index % 2 == 0) userName else "How Music Helps Us Be More Creative",
                         onCardClick = {
                             val encodedUrl = Uri.encode(article.url ?: "")
                             if (encodedUrl.isNotEmpty()) {
@@ -227,7 +241,7 @@ fun ArticleFeedCard(
         Column(
             modifier = Modifier.padding(18.dp)
         ) {
-            // Header: Author Avatar & Name
+
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -268,7 +282,7 @@ fun ArticleFeedCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Article Snippet/Title Text
+
             val contentText = article.title ?: article.description ?: ""
             if (contentText.isNotBlank()) {
                 Text(
@@ -283,7 +297,7 @@ fun ArticleFeedCard(
                 Spacer(modifier = Modifier.height(14.dp))
             }
 
-            // Article Image with Overlay Badge
+
             val imageUrl = article.urlToImage
             if (!imageUrl.isNullOrBlank()) {
                 Box(
@@ -298,74 +312,9 @@ fun ArticleFeedCard(
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
-
-                    // Category Pill Badge overlay at bottom-left of image
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(12.dp)
-                            .clip(CircleShape)
-                            .background(Color.White)
-                            .padding(horizontal = 14.dp, vertical = 6.dp)
-                    ) {
-                        Text(
-                            text = "$categoryName 🎧",
-                            fontFamily = GoldplayFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            color = DarkBackground
-                        )
-                    }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
-            }
-
-            // Card Footer: Overlapping Avatars + Comments count & Likes count
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Overlapping avatars + comments text
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OverlappingAvatars()
-
-                    Spacer(modifier = Modifier.width(10.dp))
-
-                    Text(
-                        text = "24 comments",
-                        fontFamily = GoldplayFontFamily,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 13.sp,
-                        color = TextMuted
-                    )
-                }
-
-                // Likes count & Heart button
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable {
-                        isLiked = !isLiked
-                        if (isLiked) likeCount += 1 else likeCount -= 1
-                    }
-                ) {
-                    HeartIcon(
-                        isLiked = isLiked,
-                        modifier = Modifier.size(18.dp),
-                        tint = if (isLiked) AccentPink else TextMuted
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "${likeCount}k likes",
-                        fontFamily = GoldplayFontFamily,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 13.sp,
-                        color = TextMuted
-                    )
-                }
             }
         }
     }
@@ -414,7 +363,6 @@ fun CustomBottomNavigationBar(
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Home Tab
             val isHomeSelected = selectedTab == "home"
             val homeColor = if (isHomeSelected) AccentPink else TextMuted
 
@@ -435,7 +383,7 @@ fun CustomBottomNavigationBar(
                 )
             }
 
-            // Profile Tab
+
             val isProfileSelected = selectedTab == "profile"
             val profileColor = if (isProfileSelected) AccentPink else TextMuted
 
@@ -459,7 +407,6 @@ fun CustomBottomNavigationBar(
     }
 }
 
-// Canvas Icons
 @Composable
 fun MenuIcon(modifier: Modifier = Modifier, tint: Color = Color.White) {
     Canvas(modifier = modifier) {

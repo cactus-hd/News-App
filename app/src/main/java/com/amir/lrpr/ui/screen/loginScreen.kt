@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -34,10 +35,12 @@ import androidx.navigation.NavHostController
 import com.amir.lrpr.model.AuthRequest
 import com.amir.lrpr.utils.ApiRepository
 import com.amir.lrpr.utils.RetrofitInstance
+import com.amir.lrpr.utils.SessionManager
 import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(navController: NavHostController) {
+    val context = LocalContext.current
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -117,8 +120,19 @@ fun LoginScreen(navController: NavHostController) {
                             result.fold(
                                 onSuccess = { response ->
                                     if (response.isSuccessful && response.body() != null) {
-                                        successMessage = response.body()?.message ?: "Login successful"
-                                        navController.navigate("mainscreen")
+                                        val body = response.body()
+                                        val userName = body?.user?.name
+                                            ?.takeIf { it.isNotBlank() }
+                                            ?: email.substringBefore("@")
+                                        val userEmail = body?.user?.email ?: email
+                                        val token = body?.accessToken ?: ""
+
+                                        SessionManager.saveUserSession(context, userName, userEmail, token)
+
+                                        successMessage = body?.message ?: "Login successful"
+                                        navController.navigate("mainscreen") {
+                                            popUpTo("home") { inclusive = true }
+                                        }
                                     } else {
                                         errorMessage = "Login error: Code ${response.code()}"
                                     }

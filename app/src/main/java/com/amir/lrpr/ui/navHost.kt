@@ -1,6 +1,7 @@
 package com.amir.lrpr.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -13,13 +14,17 @@ import com.amir.lrpr.ui.screen.MainScreen
 import com.amir.lrpr.ui.screen.NewsArticlePage
 import com.amir.lrpr.ui.screen.NewsViewModel
 import com.amir.lrpr.ui.screen.RegisterScreen
+import com.amir.lrpr.utils.SessionManager
 
 @Composable
 fun navhost() {
+    val context = LocalContext.current
     val navController = rememberNavController()
     val newsViewModel: NewsViewModel = viewModel()
 
-    NavHost(navController = navController, startDestination = "home") {
+    val startDestination = if (SessionManager.isLoggedIn(context)) "mainscreen" else "home"
+
+    NavHost(navController = navController, startDestination = startDestination) {
         composable("login") {
             LoginScreen(navController)
         }
