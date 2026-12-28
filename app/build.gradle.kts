@@ -54,4 +54,6 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation("com.github.KwabenBerko:News-API-Java:1.0.2")
+    implementation("io.coil-kt:coil-compose:2.4.0")
 }
