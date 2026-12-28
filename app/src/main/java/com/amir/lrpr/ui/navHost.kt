@@ -12,9 +12,9 @@ import com.amir.lrpr.ui.screen.HomeScreen
 import com.amir.lrpr.ui.screen.LoginScreen
 import com.amir.lrpr.ui.screen.MainScreen
 import com.amir.lrpr.ui.screen.NewsArticlePage
-import com.amir.lrpr.ui.screen.NewsViewModel
 import com.amir.lrpr.ui.screen.RegisterScreen
 import com.amir.lrpr.utils.SessionManager
+import com.amir.lrpr.viewModel.NewsViewModel
 
 @Composable
 fun navhost() {

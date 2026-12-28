@@ -1,4 +1,4 @@
-package com.amir.lrpr.ui.screen
+package com.amir.lrpr.viewModel
 
 import android.util.Log
 import androidx.lifecycle.ViewModel

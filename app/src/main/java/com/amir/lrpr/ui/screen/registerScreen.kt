@@ -26,17 +26,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.amir.lrpr.R
 import com.amir.lrpr.model.RegisterRequest
 import com.amir.lrpr.utils.ApiRepository
 import com.amir.lrpr.utils.RetrofitInstance
 import com.amir.lrpr.utils.SessionManager
 import kotlinx.coroutines.launch
+
+private val GoldplayFont = FontFamily(
+    Font(R.font.goldplay_reg, FontWeight.Normal),
+    Font(R.font.goldplay_bold, FontWeight.Bold)
+)
 
 @Composable
 fun RegisterScreen(navController: NavHostController) {
@@ -65,7 +73,8 @@ fun RegisterScreen(navController: NavHostController) {
             Text(
                 text = "Create Account",
                 fontSize = 30.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                fontFamily = GoldplayFont
             )
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -73,7 +82,7 @@ fun RegisterScreen(navController: NavHostController) {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Name") },
+                label = { Text("Name", fontFamily = GoldplayFont) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(23.dp)
@@ -84,7 +93,7 @@ fun RegisterScreen(navController: NavHostController) {
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("Email") },
+                label = { Text("Email", fontFamily = GoldplayFont) },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true,
@@ -96,7 +105,7 @@ fun RegisterScreen(navController: NavHostController) {
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("Password") },
+                label = { Text("Password", fontFamily = GoldplayFont) },
                 modifier = Modifier.fillMaxWidth(),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -161,7 +170,13 @@ fun RegisterScreen(navController: NavHostController) {
                         containerColor = Color(0xFFF7CEE4)
                     )
                 ) {
-                    Text("Register", modifier = Modifier.padding(8.dp), color = Color.Black)
+                    Text(
+                        text = "Register",
+                        modifier = Modifier.padding(8.dp),
+                        color = Color.Black,
+                        fontFamily = GoldplayFont,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
 
@@ -170,7 +185,8 @@ fun RegisterScreen(navController: NavHostController) {
                 Text(
                     text = error,
                     color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontFamily = GoldplayFont
                 )
             }
 
@@ -179,7 +195,8 @@ fun RegisterScreen(navController: NavHostController) {
                 Text(
                     text = success,
                     color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontFamily = GoldplayFont
                 )
             }
         }

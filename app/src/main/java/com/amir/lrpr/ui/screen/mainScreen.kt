@@ -53,6 +53,7 @@ import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.amir.lrpr.R
 import com.amir.lrpr.utils.SessionManager
+import com.amir.lrpr.viewModel.NewsViewModel
 import com.kwabenaberko.newsapilib.models.Article
 
 // Custom Goldplay Font Family
