@@ -302,7 +302,6 @@ fun ArticleFeedCard(
                         contentScale = ContentScale.Crop
                     )
 
-                    // Category Pill Badge overlay at bottom-left of image
                     val badgeText = if (categoryName.equals("All", ignoreCase = true)) "Top News 📰" else "$categoryName 🎧"
                     Box(
                         modifier = Modifier
@@ -325,13 +324,11 @@ fun ArticleFeedCard(
                 Spacer(modifier = Modifier.height(14.dp))
             }
 
-            // Card Footer: Overlapping Avatars + Comments count & Likes count
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Overlapping avatars + comments text
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -348,7 +345,6 @@ fun ArticleFeedCard(
                     )
                 }
 
-                // Likes count & Heart button
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable {
