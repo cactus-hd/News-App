@@ -13,7 +13,7 @@
 Lr. helps you keep up with the topics you care about through a clean, topic-based feed of short news updates. News content is provided through [NewsAPI.org](https://newsapi.org/).
 
 <div align="center">
-  <img src="preview.jpg" alt="Lr. app preview" width="320" />
+  <img src="preview.jpg" alt="Lr. app preview" width="880" />
 </div>
 
 ## Highlights
